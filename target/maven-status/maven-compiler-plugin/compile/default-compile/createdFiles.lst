@@ -1,0 +1,4 @@
+com\model\proyecto\config\ConexionDB.class
+com\model\proyecto\model\Producto.class
+com\model\proyecto\controller\ProductoServlet.class
+com\model\proyecto\dao\ProductoDAO.class
