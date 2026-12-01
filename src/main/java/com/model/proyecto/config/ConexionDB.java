@@ -15,6 +15,11 @@ public class ConexionDB {
     private static final String CLAVE_DB = "";
 
     public static Connection obtenerConexion() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("No se encontró el driver JDBC de MySQL en el proyecto.", e);
+        }
         return DriverManager.getConnection(URL_DB, USUARIO_DB, CLAVE_DB);
     }
 }

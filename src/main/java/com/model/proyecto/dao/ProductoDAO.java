@@ -18,8 +18,7 @@ public class ProductoDAO {
     // 1. INSERCIÓN (Create)
     public boolean registrarProducto(Producto producto) {
         String sqlInsert = "INSERT INTO productos (nombre, categoria, precio, stock) VALUES (?, ?, ?, ?)";
-        try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement sentencia = conexion.prepareStatement(sqlInsert)) {
+        try (Connection conexion = ConexionDB.obtenerConexion(); PreparedStatement sentencia = conexion.prepareStatement(sqlInsert)) {
 
             sentencia.setString(1, producto.getNombre());
             sentencia.setString(2, producto.getCategoria());
@@ -38,17 +37,15 @@ public class ProductoDAO {
         List<Producto> listaProductos = new ArrayList<>();
         String sqlSelect = "SELECT id_producto, nombre, categoria, precio, stock FROM productos";
 
-        try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement sentencia = conexion.prepareStatement(sqlSelect);
-             ResultSet resultado = sentencia.executeQuery()) {
+        try (Connection conexion = ConexionDB.obtenerConexion(); PreparedStatement sentencia = conexion.prepareStatement(sqlSelect); ResultSet resultado = sentencia.executeQuery()) {
 
             while (resultado.next()) {
                 Producto producto = new Producto(
-                    resultado.getInt("id_producto"),
-                    resultado.getString("nombre"),
-                    resultado.getString("categoria"),
-                    resultado.getDouble("precio"),
-                    resultado.getInt("stock")
+                        resultado.getInt("id_producto"),
+                        resultado.getString("nombre"),
+                        resultado.getString("categoria"),
+                        resultado.getDouble("precio"),
+                        resultado.getInt("stock")
                 );
                 listaProductos.add(producto);
             }
@@ -61,8 +58,7 @@ public class ProductoDAO {
     // 3. ACTUALIZACIÓN (Update)
     public boolean actualizarProducto(Producto producto) {
         String sqlUpdate = "UPDATE productos SET nombre = ?, categoria = ?, precio = ?, stock = ? WHERE id_producto = ?";
-        try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement sentencia = conexion.prepareStatement(sqlUpdate)) {
+        try (Connection conexion = ConexionDB.obtenerConexion(); PreparedStatement sentencia = conexion.prepareStatement(sqlUpdate)) {
 
             sentencia.setString(1, producto.getNombre());
             sentencia.setString(2, producto.getCategoria());
@@ -80,8 +76,7 @@ public class ProductoDAO {
     // 4. ELIMINACIÓN (Delete)
     public boolean eliminarProducto(int idProducto) {
         String sqlDelete = "DELETE FROM productos WHERE id_producto = ?";
-        try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement sentencia = conexion.prepareStatement(sqlDelete)) {
+        try (Connection conexion = ConexionDB.obtenerConexion(); PreparedStatement sentencia = conexion.prepareStatement(sqlDelete)) {
 
             sentencia.setInt(1, idProducto);
             return sentencia.executeUpdate() > 0;
